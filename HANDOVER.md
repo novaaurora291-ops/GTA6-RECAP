@@ -1,34 +1,34 @@
-# HANDOVER — GTA 6 Recap Production
+# HANDOVER â€” GTA 6 Recap Production
 
 _Last updated: 2026-11-22 00:10 PKT (UTC+05:00)_
 
-## ⚠️ Multi-agent rules (read SKILL.md → "Multi-agent rules")
-1. Pull this file fresh before starting. 2. Lock your topic below as `IN_PROGRESS [Agent]` with all 10 items and push **before** doing any work. 3. Final folder `D:\GTA6_Recap\<topic_slug>\` holds only the 1080p60 .mp4, the metadata .txt and thumbnail files; everything else → `D:\GTA6_Recap\_archive\<topic_slug>\`.
+## âš ï¸ Multi-agent rules (read SKILL.md â†’ "Multi-agent rules")
+1. Pull this file fresh before starting. 2. Lock your topic below as `IN_PROGRESS [Agent]` with all 10 items and push **before** doing any work. 3. Final folder `D:\GTA6_Recap\<topic_slug>\` holds only the 1080p60 .mp4, the metadata .txt and thumbnail files; everything else â†’ `D:\GTA6_Recap\_archive\<topic_slug>\`.
 
 ## Topic Locks
 | Status | Topic slug | Agent | Started (PKT) | Final folder | 10 items |
 |---|---|---|---|---|---|
 | DONE [Hark] | gta6-10-craziest-secrets (v1) | Hark | 2026-11-21 | `D:\GTA6_Recap\` (legacy root layout, pre-R2) | dog jet ski; parrot stash; Paul Walker Eclipse; Dexter apartment; Easter egg tower; Leonidan monument; Skunk Ape/Kirk; Marbelle Hotel; Capri demon ritual; alien questline |
 
-| IN_PROGRESS [Hark] | gta6-life-sim-details | Hark | 2026-11-22 01:46 | `D:\GTA6_Recap\gta6-life-sim-details\` | Dolores snake focus; workout windows; protein locks gains; house renovations (Lucia); hang punching bag; permanent Focus; smartphone apps; scheduled buses/trains; 2+2 loadout/open carry; busted = lose pocket cash |
+| DONE [Hark] | gta6-life-sim-details | Hark | 2026-11-22 01:46 -> done 2026-11-22 03:10 (5:17, 1080p60) | `D:\GTA6_Recap\gta6-life-sim-details\` | Dolores snake focus; workout windows; protein locks gains; house renovations (Lucia); hang punching bag; permanent Focus; smartphone apps; scheduled buses/trains; 2+2 loadout/open carry; busted = lose pocket cash |
 <!-- New agents: add your IN_PROGRESS row directly above this line. -->
 
 ## Status at a glance
 | Video | Topic | Status | Final file |
 |---|---|---|---|
-| v1 | 10 craziest GTA 6 secrets found so far | ✅ Delivered 2026-11-21 | `D:\GTA6_Recap\GTA6_Latest_Secrets_Recap.mp4` |
-| next | _lock a topic in Topic Locks first_ | ⏳ | `D:\GTA6_Recap\<topic_slug>\` |
+| v1 | 10 craziest GTA 6 secrets found so far | âœ… Delivered 2026-11-21 | `D:\GTA6_Recap\GTA6_Latest_Secrets_Recap.mp4` |
+| next | _lock a topic in Topic Locks first_ | â³ | `D:\GTA6_Recap\<topic_slug>\` |
 
 ## v1 details
-- Spec: 6:13 (373.44 s), 1920×1080, 60 fps, H.264 High ~18 Mbps, AAC 320k 48 kHz, 854 MB, −14.4 LUFS / TP −1.5.
+- Spec: 6:13 (373.44 s), 1920Ã—1080, 60 fps, H.264 High ~18 Mbps, AAC 320k 48 kHz, 854 MB, âˆ’14.4 LUFS / TP âˆ’1.5.
 - Style reference: https://www.youtube.com/watch?v=r3oAEokOT5w (Vexies, "15 Early Game Mistakes NOBODY Warned Me About (GTA 6)").
 - VO: ai33.pro, voice Liam (`elevenlabs_TX3LPaxmHKxFdv7VOQHJ`), speed 1.05, one file per section.
 - Audio: demucs no_vocals SFX bed (Whisper check: 0 speech segments) + original Python-generated music.
-- Title: "GTA 6's 10 Craziest Secrets Found So Far (#1 Starts With a UFO)" — full description in `project_v1/title_description.md`.
-- Thumbnails: v0 hand-made (`D:\GTA6_Recap\GTA6_Recap_Thumbnail.jpg`) + 8 ChatGPT variations in `D:\GTA6_Recap\thumbnails_chatgpt\` (v1_dog … v4_ufo plain; v5_dog_vc … v8_keyart Vice City style). Recommended: `v5_dog_vc`.
+- Title: "GTA 6's 10 Craziest Secrets Found So Far (#1 Starts With a UFO)" â€” full description in `project_v1/title_description.md`.
+- Thumbnails: v0 hand-made (`D:\GTA6_Recap\GTA6_Recap_Thumbnail.jpg`) + 8 ChatGPT variations in `D:\GTA6_Recap\thumbnails_chatgpt\` (v1_dog â€¦ v4_ufo plain; v5_dog_vc â€¦ v8_keyart Vice City style). Recommended: `v5_dog_vc`.
 
 ### Topics already USED in v1 (do not repeat as main items)
-1. #10 Cool Dog on a Jet Ski (rescue → Dog Island)
+1. #10 Cool Dog on a Jet Ski (rescue â†’ Dog Island)
 2. #9 Talking Parrot Stash (Three Sheets Liquor, Key Lento)
 3. #8 Paul Walker's Eclipse (Vespucci Island garage)
 4. #7 Dexter's Apartment (Trinity Apartments, Washington Island)
@@ -54,22 +54,22 @@ _Last updated: 2026-11-22 00:10 PKT (UTC+05:00)_
 
 ## Folder map
 ### PC (`D:\GTA6_Recap\`)
-- `src\` raw source clips · `audio\` demucs stems · `shots\` per-shot 1080p60 intermediates · `vo\` voiceover
+- `src\` raw source clips Â· `audio\` demucs stems Â· `shots\` per-shot 1080p60 intermediates Â· `vo\` voiceover
 - `timeline.mkv`, `final_audio.wav`, `draft1.mp4`, `GTA6_Latest_Secrets_Recap.mp4`
 - `check.py` (probe + frame grid; PC has no ffprobe)
 - `thumb\` source frames (f4, f8, f62, f100, f175, f300, f315, f330, f345, f358)
-- `chatgpt_browser\` fresh Chrome profile (ChatGPT logged in), CDP port **9447** (port 9333 is another app — don't touch), launcher `open_browser.py`
+- `chatgpt_browser\` fresh Chrome profile (ChatGPT logged in), CDP port **9447** (port 9333 is another app â€” don't touch), launcher `open_browser.py`
 - `cg_thumbs.py` / `cg_run.py` ChatGPT thumbnail automation, output `thumbnails_chatgpt\`
 - **Do not touch:** `D:\clipro_v1.3_final`, `D:\ad`
 
 ### This repo
-- `SKILL.md` — the SOP
-- `NEXT_AGENT_PROMPT.md` — paste-ready prompt for the next agent
-- `project_v1/` — script.json, edl.json, overlay.ass, sources.csv, title_description.md
-- `tools/` — gen.py, spec.py, sents.py (edit/VO helpers from v1), thumb_make.py, chatgpt_thumbs.py
+- `SKILL.md` â€” the SOP
+- `NEXT_AGENT_PROMPT.md` â€” paste-ready prompt for the next agent
+- `project_v1/` â€” script.json, edl.json, overlay.ass, sources.csv, title_description.md
+- `tools/` â€” gen.py, spec.py, sents.py (edit/VO helpers from v1), thumb_make.py, chatgpt_thumbs.py
 
 ## Environment notes
-- PC: Windows, AMD RX 580 (no NVENC → libx264, demucs on CPU), Python + Playwright + PIL installed.
+- PC: Windows, AMD RX 580 (no NVENC â†’ libx264, demucs on CPU), Python + Playwright + PIL installed.
 - Secrets (ai33 key, GitHub token) live only in the agent's vault. Never commit keys.
 
 ## Open issues / next steps
