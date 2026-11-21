@@ -1,0 +1,42 @@
+# GTA6-RECAP — only docs + scripts are tracked. Media stays on the PC.
+# Whitelist approach: ignore everything at the root, then allow docs/scripts.
+/*
+!/.gitignore
+!/*.md
+!/*.py
+!/*.ps1
+!/tools/
+!/project_v1/
+
+# Never commit media (anywhere in the tree)
+*.mp4
+*.mkv
+*.mov
+*.avi
+*.webm
+*.ts
+*.m4v
+*.wav
+*.mp3
+*.m4a
+*.aac
+*.flac
+*.ogg
+*.opus
+*.jpg
+*.jpeg
+*.png
+*.webp
+*.gif
+*.psd
+
+# Never commit secrets, browser profiles or logs
+*cookie*
+*cokies*
+*.env
+.env*
+*token*
+*secret*
+chatgpt_browser/
+*.log
+*.err
