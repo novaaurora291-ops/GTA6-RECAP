@@ -6,9 +6,31 @@ Standard Operating Procedure for producing a 5–8 minute "GTA 6 latest secrets 
 
 ---
 
+## Multi-agent rules (MANDATORY — several agents work in parallel)
+
+### R1. Topic locking
+1. Before anything else, **pull/read the latest `HANDOVER.md`** from `main` (never trust a cached copy).
+2. Pick a topic that is not `DONE` or `IN_PROGRESS` in the **Topic Locks** table and whose 10 items don't overlap any used/locked item.
+3. **Immediately** add a row to Topic Locks: `IN_PROGRESS [<Agent Name/ID>]`, topic slug, start time (PKT, absolute date), and all 10 items. Commit + push **before** any research downloads, scripting or rendering.
+4. Push conflict = someone else edited first. Re-pull, re-check for overlap, then retry. (Via GitHub contents API: send the file's current `sha`; a 409/422 means re-pull.) Never force-push.
+5. Only the agent named in a lock may change that row. Update it to `DONE [<Agent>]` with the final folder path when finished, or `RELEASED [<Agent>]` if abandoned.
+6. A lock older than 48 h with no update may be treated as stale — note it in HANDOVER.md before taking it over.
+
+### R2. Clean final folder structure
+- Each agent works only in its own folder: `D:\GTA6_Recap\<topic_slug>\` (lowercase, hyphens, e.g. `gta6-hidden-missions`). Never write into another agent's folder.
+- Working files go in subfolders during production (`src\`, `audio\`, `shots\`, `vo\`, `work\`).
+- When the video is complete, the final folder must contain **only**:
+  - `<topic_slug>_1080p60.mp4` — the final video (1080p, 60 fps)
+  - `<topic_slug>_metadata.txt` — only: video titles (main + 2 alternates), description (with timestamps), tags, and thumbnail concepts + thumbnail file names
+  - the thumbnail image file(s) referenced in the .txt (`thumb_*.jpg`)
+- Everything else (sources, stems, shots, VO, scripts, EDL, `sources.csv`) is moved to `D:\GTA6_Recap\_archive\<topic_slug>\` or deleted. Keep `sources.csv` in the archive so clip credits are never lost.
+- Verify with a directory listing before marking the lock `DONE`.
+
+---
+
 ## 0. Inputs and outputs
 - **Input:** a topic (e.g. "10 craziest GTA 6 secrets"), a style reference video URL, a target length (default 6:00 ± 1:00).
-- **Output folder (PC):** `D:\GTA6_Recap\<project_slug>\` containing `final.mp4`, `thumbnail.jpg`, `title_description.md`, `sources.csv`, `script.json`, `edl.json`.
+- **Output folder (PC):** `D:\GTA6_Recap\<topic_slug>\` — final contents per R2 (mp4 + metadata .txt + thumbnails). Work files → `D:\GTA6_Recap\_archive\<topic_slug>\`.
 - **Never touch** other folders on the PC (`D:\clipro_v1.3_final`, `D:\ad`).
 
 ## 1. Reference video analysis (15 min)
@@ -92,4 +114,5 @@ ffmpeg -i timeline.mkv -i final_audio.wav -vf "ass=overlay.ass" \
 - Description: 2-line hook, timestamps for every item, 8–10 hashtags, closing question.
 
 ## 12. Handover
-Before ending a session, update `HANDOVER.md` (status, used topics, paths, open issues) and push.
+1. Clean the final folder per R2 and list it.
+2. Pull the latest `HANDOVER.md`, set your lock row to `DONE [<Agent>]` with the final folder path, add the 10 items to the used-topics list, note caveats. Push (re-pull on conflict).
