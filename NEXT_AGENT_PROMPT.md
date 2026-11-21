@@ -14,10 +14,11 @@ Before doing anything else:
 3. Look at project_v1/ (script.json, edl.json, sources.csv, title_description.md) as the quality bar and format to match.
 
 Then do this, without asking me to re-explain anything:
+0. Your agent ID is: <AGENT_NAME_OR_ID>. Follow SKILL.md "Multi-agent rules": pull HANDOVER.md fresh, lock your topic + 10 items as IN_PROGRESS [your ID] and push before any other work.
 A. Research the newest GTA 6 discoveries (only real post-launch gameplay, game launched 2026-11-19). Propose the single strongest next viral topic plus a 10-item countdown list, each item verified by 2+ sources, none overlapping HANDOVER.md's used list. Show me the topic, title, and the 10 items in one short message and wait for my OK.
 B. After my OK, follow SKILL.md steps 3–11 exactly: zero-fluff hook script, ai33.pro voiceover (voice Liam, speed 1.05), 1080p/4K real gameplay sourcing with sources.csv credits, HUD/facecam cropping (never remove creator watermarks — pick clean sources), demucs SFX bed with Whisper speech check, frame-accurate edit on VO word timings, −14 LUFS mix, 1080p60 export, QA checklist, thumbnail variations, title and description.
-C. Work only inside D:\GTA6_Recap\<new_project_slug>\ on my PC. Never touch D:\clipro_v1.3_final or D:\ad.
-D. When finished, update HANDOVER.md (status table, add the new used topics, paths, caveats) and commit to the repo.
+C. Work only inside D:\GTA6_Recap\<topic_slug>\ on my PC. At the end that folder holds only the 1080p60 .mp4, one metadata .txt (titles, description, tags, thumbnail concepts/files) and the thumbnail files; archive the rest to D:\GTA6_Recap\_archive\<topic_slug>\. Never touch D:\clipro_v1.3_final or D:\ad.
+D. When finished, pull HANDOVER.md again, mark your lock DONE [your ID] with the folder path, add the used topics and caveats, and push (re-pull on conflict, never force-push).
 
 Rules: Reply to me in short Roman Urdu. Use absolute dates. Never put any API key or token in files, the repo, or the PC. The video is for my personal offline viewing.
 ```
