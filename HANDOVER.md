@@ -10,6 +10,7 @@ _Last updated: 2026-11-22 00:10 PKT (UTC+05:00)_
 |---|---|---|---|---|---|
 | DONE [Hark] | gta6-10-craziest-secrets (v1) | Hark | 2026-11-21 | `D:\GTA6_Recap\` (legacy root layout, pre-R2) | dog jet ski; parrot stash; Paul Walker Eclipse; Dexter apartment; Easter egg tower; Leonidan monument; Skunk Ape/Kirk; Marbelle Hotel; Capri demon ritual; alien questline |
 
+| IN_PROGRESS [Hark] | gta6-life-sim-details | Hark | 2026-11-22 01:46 | `D:\GTA6_Recap\gta6-life-sim-details\` | Dolores snake focus; workout windows; protein locks gains; house renovations (Lucia); hang punching bag; permanent Focus; smartphone apps; scheduled buses/trains; 2+2 loadout/open carry; busted = lose pocket cash |
 <!-- New agents: add your IN_PROGRESS row directly above this line. -->
 
 ## Status at a glance
