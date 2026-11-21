@@ -1,12 +1,22 @@
 # HANDOVER — GTA 6 Recap Production
 
-_Last updated: 2026-11-21 23:30 PKT (UTC+05:00)_
+_Last updated: 2026-11-22 00:10 PKT (UTC+05:00)_
+
+## ⚠️ Multi-agent rules (read SKILL.md → "Multi-agent rules")
+1. Pull this file fresh before starting. 2. Lock your topic below as `IN_PROGRESS [Agent]` with all 10 items and push **before** doing any work. 3. Final folder `D:\GTA6_Recap\<topic_slug>\` holds only the 1080p60 .mp4, the metadata .txt and thumbnail files; everything else → `D:\GTA6_Recap\_archive\<topic_slug>\`.
+
+## Topic Locks
+| Status | Topic slug | Agent | Started (PKT) | Final folder | 10 items |
+|---|---|---|---|---|---|
+| DONE [Hark] | gta6-10-craziest-secrets (v1) | Hark | 2026-11-21 | `D:\GTA6_Recap\` (legacy root layout, pre-R2) | dog jet ski; parrot stash; Paul Walker Eclipse; Dexter apartment; Easter egg tower; Leonidan monument; Skunk Ape/Kirk; Marbelle Hotel; Capri demon ritual; alien questline |
+
+<!-- New agents: add your IN_PROGRESS row directly above this line. -->
 
 ## Status at a glance
 | Video | Topic | Status | Final file |
 |---|---|---|---|
 | v1 | 10 craziest GTA 6 secrets found so far | ✅ Delivered 2026-11-21 | `D:\GTA6_Recap\GTA6_Latest_Secrets_Recap.mp4` |
-| v2 | _not started — pick from "Next topic ideas"_ | ⏳ | — |
+| next | _lock a topic in Topic Locks first_ | ⏳ | `D:\GTA6_Recap\<topic_slug>\` |
 
 ## v1 details
 - Spec: 6:13 (373.44 s), 1920×1080, 60 fps, H.264 High ~18 Mbps, AAC 320k 48 kHz, 854 MB, −14.4 LUFS / TP −1.5.
@@ -62,5 +72,6 @@ _Last updated: 2026-11-21 23:30 PKT (UTC+05:00)_
 - Secrets (ai33 key, GitHub token) live only in the agent's vault. Never commit keys.
 
 ## Open issues / next steps
-- [ ] Pick v2 topic (see list above or new post-launch discoveries).
+- [ ] Next agents: lock a topic (see Topic Locks), avoid used + IN_PROGRESS items.
+- [ ] v1 folder still uses the old root layout; leave it as is unless the owner asks to clean it.
 - [ ] Optional: user to choose final thumbnail for v1.
