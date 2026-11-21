@@ -1,0 +1,95 @@
+# GTA 6 Long-Form Recap Video — SOP (SKILL)
+
+Standard Operating Procedure for producing a 5–8 minute "GTA 6 latest secrets / discoveries" countdown recap, rendered 1080p60. Any agent picking this up should follow this file top to bottom.
+
+> Scope note: videos made with this SOP use other creators' gameplay captures. They are produced for the owner's **personal, offline viewing**. Do not upload them anywhere unless every clip is your own capture or licensed/permitted. Never strip a creator's watermark or branding; pick clean sources instead, and keep `sources.csv` credits for every clip.
+
+---
+
+## 0. Inputs and outputs
+- **Input:** a topic (e.g. "10 craziest GTA 6 secrets"), a style reference video URL, a target length (default 6:00 ± 1:00).
+- **Output folder (PC):** `D:\GTA6_Recap\<project_slug>\` containing `final.mp4`, `thumbnail.jpg`, `title_description.md`, `sources.csv`, `script.json`, `edl.json`.
+- **Never touch** other folders on the PC (`D:\clipro_v1.3_final`, `D:\ad`).
+
+## 1. Reference video analysis (15 min)
+1. Pull the transcript of the reference (YouTube captions / analyze tool). Save to `reference/<id>.srt`.
+2. Measure: hook length (s), words per minute, items count, average seconds per item, outro length.
+3. Write `reference/style.md` with:
+   - Hook formula (v1 reference: direct-address command in the first 2 s → stakes → promise → teaser that the best item is last, all ≤ 25 s).
+   - Item formula: **claim → why it matters → where/how → payoff line → bridge** to the next item.
+   - Pace: fast conversational American explainer, ~190–210 wpm.
+   - Visual rhythm: a new shot every 2–4 s, B-roll always matches the line being spoken.
+
+## 2. Topic research and verification
+1. Search the newest discoveries (sort by date, only after the game's launch on 2026-11-19).
+2. Candidate list of 12–15 items → keep the 10 strongest.
+3. **Verify every item against at least 2 independent sources** (guide sites + a real gameplay video). Drop or soften any detail sources disagree on (v1 example: keypad code 2314 vs 3241 → code dropped from VO).
+4. Order the countdown so the most shocking/visual item is #1 and the funniest/lightest opens at #10.
+5. Record facts + source URLs in `brief.md`.
+
+## 3. Script — zero-fluff hook writing
+- Hook (≤ 25 s): open mid-action with a command or a shocking claim. No "hey guys", no channel intro, no "before we start".
+- Each item 25–40 s, 80–130 words. One concrete location or action per item (region, building, time of day, trigger).
+- Every sentence must earn its place: cut adjectives, filler, repeated facts.
+- Bridges between items are ≤ 1 sentence ("But that's nothing compared to what's hiding in Capri…").
+- Outro ≤ 15 s: one question to the viewer, nothing else.
+- Store as `script.json`: `[{"id":"hook"|"item10".."item1"|"outro","title":..., "text":..., "location":...}]`.
+
+## 4. Voiceover (crisp explainer style)
+- Provider: ai33.pro (OpenSpeaker) API, header `xi-api-key`, host `api.ai33.pro`. **The key lives only in the agent's secure vault — never write it to the repo or the PC.**
+- Voice: `elevenlabs_TX3LPaxmHKxFdv7VOQHJ` (Liam), speed **1.05**. One request per section (hook, each item, outro) so sections can be re-done independently.
+- Request word-level timestamps; save `vo/<section>.mp3` + `vo/<section>.json`.
+- QA: listen for mispronounced names (Leonida, Vespucci, Grassrivers). Fix with phonetic spelling in the text and regenerate that section only.
+
+## 5. Gameplay sourcing (1080p/4K real gameplay)
+- Platforms: YouTube first (best 4K60 availability), then Twitch VODs/clips and Kick VODs.
+- Rules:
+  - Uploaded **on/after 2026-11-19**, real retail gameplay only. **No trailers, no GTA 5, no mods, no fan renders, no AI video.**
+  - Minimum 1080p; prefer 2160p60. Note res/fps in `sources.csv`.
+  - Prefer clean captures (no facecam, no burned-in watermark/logo). If a source has a burned-in watermark, choose another source rather than removing it.
+  - 2–3 sources per item so the edit has variety.
+- Download with yt-dlp (`-f "bv*[height>=1080]+ba/b"`), keep only the needed ranges (`--download-sections`), store in `src/`.
+- Log every clip: `item,url,channel,title,upload_date,source_res_fps,timestamps_used_s,audio` → `sources.csv`.
+
+## 6. Framing cleanup (HUD / facecam / overlays)
+- Crop-and-scale (`crop=…,scale=1920:1080:flags=lanczos`) to frame out the game HUD/minimap and any streamer facecam or chat overlay. Keep the crop ≥ 75 % of the frame so quality holds.
+- Do not blur, inpaint or delogo creator watermarks (see scope note). Skip that source instead.
+- Colour: light, uniform grade only (contrast +5 %, saturation +5 %) so all sources match. Note sources with heavy creator grades (v1: Dexter clip was purple-tinted).
+
+## 7. AI audio separation (game SFX bed)
+- Run **demucs** (`htdemucs`, `--two-stems=vocals`) on each source clip's audio; keep `no_vocals.wav` so streamer talk is removed and only game SFX/ambience remains. CPU mode works (PC GPU is an AMD RX 580, no CUDA).
+- QA: run Whisper on the cleaned bed; target **0 speech segments**. If speech remains, re-run demucs with `--shifts 2` or drop that clip's audio.
+- Music: original background track generated locally (Python synth) or a licensed royalty-free track. Never use copyrighted music.
+
+## 8. Frame-accurate sync (edit)
+- Build `edl.json`: one entry per shot `{section, src, in_s, out_s, start_on_timeline_s, zoom, highlight}`.
+- Cut on VO word timestamps: a new shot starts on the first word of the sentence it illustrates; shots 2–4 s.
+- Convert all sources to a 1920×1080, 60 fps CFR intermediate first (`fps=60` with `minterpolate` only if source is 30 fps; otherwise frame-double). Then concat → `timeline.mkv`.
+- Overlays (`overlay.ass`): item number cards ("#7"), location lower-thirds, short captions for key words, highlight circles on the secret.
+- Audio mix: VO 0 dB, SFX bed −18 dB (duck −6 dB under VO), music −24 dB. Master to **−14 LUFS integrated, true peak ≤ −1.0 dBTP**.
+
+## 9. Export (1080p60)
+```
+ffmpeg -i timeline.mkv -i final_audio.wav -vf "ass=overlay.ass" \
+  -c:v libx264 -preset slow -crf 17 -profile:v high -pix_fmt yuv420p -r 60 -g 120 \
+  -maxrate 24M -bufsize 48M -c:a aac -b:a 320k -ar 48000 -movflags +faststart final.mp4
+```
+- (No NVENC on the current PC; use libx264. On an NVIDIA machine `h264_nvenc -preset p7 -cq 19` is fine.)
+- 4K variant (optional): render the intermediate at 3840×2160 and scale overlays ×2.
+
+## 10. QA checklist before delivery
+- [ ] Duration 5:00–8:00, 1920×1080, 60 fps CFR, H.264 High, AAC 48 kHz.
+- [ ] Loudness −14 LUFS ±1, TP ≤ −1.
+- [ ] 8–12 frame contact sheet: no facecams, no HUD/minimap, no watermarks, captions readable.
+- [ ] Whisper on final mix: only the narrator's voice.
+- [ ] Every fact in VO matches `brief.md` sources.
+- [ ] `sources.csv` complete.
+
+## 11. Thumbnail + title + description
+- Thumbnail 1280×720 (or 1672×941 from ChatGPT, then scale): one hero subject, ≤ 5 words, thick-outline condensed font, Vice City pink-orange sunset palette, palm trees, GTA VI style logo corner. Make 4–8 variations, pick one.
+- ChatGPT automation (optional): `tools/chatgpt_thumbs.py` drives a logged-in ChatGPT tab over Chrome CDP (`127.0.0.1:9447`) and saves each "Generated image" blob.
+- Title: number + curiosity gap, ≤ 70 chars (v1: "GTA 6's 10 Craziest Secrets Found So Far (#1 Starts With a UFO)").
+- Description: 2-line hook, timestamps for every item, 8–10 hashtags, closing question.
+
+## 12. Handover
+Before ending a session, update `HANDOVER.md` (status, used topics, paths, open issues) and push.
