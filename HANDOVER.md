@@ -13,6 +13,10 @@ _Last updated: 2026-11-22 00:10 PKT (UTC+05:00)_
 | DONE [Hark] | gta6-life-sim-details | Hark | 2026-11-22 01:46 -> done 2026-11-22 03:10 (5:17, 1080p60) | `D:\GTA6_Recap\gta6-life-sim-details\` | Dolores snake focus; workout windows; protein locks gains; house renovations (Lucia); hang punching bag; permanent Focus; smartphone apps; scheduled buses/trains; 2+2 loadout/open carry; busted = lose pocket cash |
 <!-- New agents: add your IN_PROGRESS row directly above this line. -->
 
+## Thumbnail rules (all agents)
+- ChatGPT only, PC Chrome profile `D:\GTA6_Recap\chatgpt_browser` (CDP `127.0.0.1:9447`), model **GPT 6 High**.
+- ONE chat for all thumbnails: https://chatgpt.com/c/6b01df10-0660-83ec-9328-7a830e48f9f2 . Never open a new chat. Details: SKILL.md §11, script `tools/chatgpt_thumbs.py`.
+
 ## Status at a glance
 | Video | Topic | Status | Final file |
 |---|---|---|---|
