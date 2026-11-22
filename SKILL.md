@@ -121,3 +121,31 @@ ffmpeg -i timeline.mkv -i final_audio.wav -vf "ass=overlay.ass" \
 ## 12. Handover
 1. Clean the final folder per R2 and list it.
 2. Pull the latest `HANDOVER.md`, set your lock row to `DONE [<Agent>]` with the final folder path, add the 10 items to the used-topics list, note caveats. Push (re-pull on conflict).
+
+## 13. Lessons learned - smooth, perfect videos (MANDATORY, read before every video)
+Updated 2026-11-22 (gta6-insane-npc-ai). Every agent adds new lessons here, newest at the bottom.
+
+### 13.1 Smoothness / no lag (owner rule: video must never lag)
+- Sources: only real gameplay uploaded on/after 2026-11-19, download >=1080p and >=50fps (yt-dlp -f "bv*[height>=1080][fps>=50]+ba"). Never use 30fps sources in a 60fps timeline - they judder.
+- Render the timeline once at a constant 60fps (`-r 60`, libx264 high 4.2, 18M, g=120). Never mix variable frame rate clips without `fps=60` in build_shots.
+- No crops/zooms on low-res frames (spec.py: shots per sentence, no crops). Keep shot length >= 1.2s; cutting faster than that looks like stutter.
+- Run `python tools/verify_video.py <mp4>` after every render. It writes verify.txt with: fps/duration, timestamp gaps >20ms, freezes >=0.5s (freezedetect), unique frames per second (mpdecimate). PASS = 0 gaps, no unintended freezes, every second >=40 unique frames. If any second fails, swap that shot's source/timestamp in spec.py and re-render only after fixing.
+- Watch for source clips that are menus, text slides or paused screens (e.g. article-overlay videos): reject them in notes_sources.md before building the spec.
+
+### 13.2 Audio
+- Final mix loudnorm two-pass to -14 LUFS, TP -1.5. Game SFX bed via demucs (no_vocals) on used segments only; music = synth bed (music.py), never copyrighted music.
+- VO: ai33 /v3/text-to-speech, Liam, speed 1.05. ai33 queue limit is 10 tasks: submit at most ~8 at once, retry 429 after 20s. Keep word timings (`vo/<id>.json`) for subtitle/shot sync.
+
+### 13.3 Thumbnails (ChatGPT only, section 11)
+- tools/chatgpt_thumbs.py must be run with job names as arguments (`python chatgpt_thumbs.py job1 job2 job3`), otherwise it does nothing and logs ALLDONE.
+- Its wait loop can miss the generated image (logs "no image" even though ChatGPT made it). Then run `python tools/grab_thumbs.py` - it scrolls the same single thread and saves the newest generated images. Always check the *_fail.jpg screenshot before re-sending a prompt (don't waste generations).
+- ensure_model cannot click the model switcher on the current UI; composer shows "High". Log it and continue (owner rule).
+- Scale finals with ffmpeg `scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720` -> thumb_*.jpg. Never draw thumbnails with PIL.
+
+### 13.4 PC / MCP gotchas
+- PowerShell `$var` inside mcpcall JSON gets eaten: put logic in a .py/.ps1 file (write_file) and run it. Run anything >60s detached (Start-Process -WindowStyle Hidden) and poll a log file.
+- write_file fails if the folder doesn't exist: create it first.
+- Push files to the PC as one tar.gz via a short-lived download URL + `curl.exe` + `tar -xzf`.
+
+### 13.5 Final delivery
+- Final folder holds ONLY: <slug>.mp4 (1080p60), <slug>_metadata.txt, thumb_*.jpg. Move work/, src/, audio/, wav, timeline.mkv, scripts to D:\GTA6_Recap\_archive\<slug>\ before delivery.
