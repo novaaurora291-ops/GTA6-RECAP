@@ -108,8 +108,13 @@ ffmpeg -i timeline.mkv -i final_audio.wav -vf "ass=overlay.ass" \
 - [ ] `sources.csv` complete.
 
 ## 11. Thumbnail + title + description
-- Thumbnail 1280×720 (or 1672×941 from ChatGPT, then scale): one hero subject, ≤ 5 words, thick-outline condensed font, Vice City pink-orange sunset palette, palm trees, GTA VI style logo corner. Make 4–8 variations, pick one.
-- ChatGPT automation (optional): `tools/chatgpt_thumbs.py` drives a logged-in ChatGPT tab over Chrome CDP (`127.0.0.1:9447`) and saves each "Generated image" blob.
+**Thumbnail rules (mandatory, owner 2026-11-22):**
+- Thumbnails are made ONLY with ChatGPT in the PC's logged-in Chrome profile `D:\GTA6_Recap\chatgpt_browser` (Chrome CDP `127.0.0.1:9447`; start it with `open_browser.py` if it isn't running). Port 9333 belongs to another app: never touch it.
+- Model: select **GPT 6 High** in ChatGPT's model picker before sending any thumbnail prompt. `tools/chatgpt_thumbs.py` tries to select it and stops if it can't confirm; then select it by hand and re-run.
+- ONE chat for every thumbnail of every video: https://chatgpt.com/c/6b01df10-0660-83ec-9328-7a830e48f9f2 . Never open a new chat (no "New chat", no going to the chatgpt.com home page). Each new thumbnail is a new message in that same thread with its own gameplay frame attached.
+- Run: `set THUMB_OUT=D:\GTA6_Recap\_archive\<topic_slug>\thumbs` `set THUMB_FRAMES=<folder with frame jpgs>` `set THUMB_JOBS=<jobs.json>` then `python tools\chatgpt_thumbs.py <name1> <name2> ...`. jobs.json = `{"name": ["frame.jpg", "scene + text prompt"]}`. Log goes to `<THUMB_OUT>\log.txt`.
+- Copy the picked thumbnails into the final folder as `thumb_*.jpg`.
+- Style: 1672×941 from ChatGPT (scale to 1280×720 if needed), one hero subject from real footage, ≤ 5 words, thick-outline condensed font, Vice City pink-orange sunset palette, palm trees, GTA VI style logo corner. Make 4–8 variations, recommend one.
 - Title: number + curiosity gap, ≤ 70 chars (v1: "GTA 6's 10 Craziest Secrets Found So Far (#1 Starts With a UFO)").
 - Description: 2-line hook, timestamps for every item, 8–10 hashtags, closing question.
 
