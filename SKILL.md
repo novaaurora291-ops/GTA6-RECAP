@@ -110,7 +110,7 @@ ffmpeg -i timeline.mkv -i final_audio.wav -vf "ass=overlay.ass" \
 ## 11. Thumbnail + title + description
 **Thumbnail rules (mandatory, owner 2026-11-22):**
 - Thumbnails are made ONLY with ChatGPT in the PC's logged-in Chrome profile `D:\GTA6_Recap\chatgpt_browser` (Chrome CDP `127.0.0.1:9447`; start it with `open_browser.py` if it isn't running). Port 9333 belongs to another app: never touch it.
-- Model: select **GPT 6 High** in ChatGPT's model picker before sending any thumbnail prompt. `tools/chatgpt_thumbs.py` tries to select it and stops if it can't confirm; then select it by hand and re-run.
+- Model: select **GPT 6 High** in ChatGPT's model picker before sending any thumbnail prompt. `tools/chatgpt_thumbs.py` tries to select it; if it can't confirm, it logs a warning and still makes the thumbnails (never stop for this).
 - ONE chat for every thumbnail of every video: https://chatgpt.com/c/6b01df10-0660-83ec-9328-7a830e48f9f2 . Never open a new chat (no "New chat", no going to the chatgpt.com home page). Each new thumbnail is a new message in that same thread with its own gameplay frame attached.
 - Run: `set THUMB_OUT=D:\GTA6_Recap\_archive\<topic_slug>\thumbs` `set THUMB_FRAMES=<folder with frame jpgs>` `set THUMB_JOBS=<jobs.json>` then `python tools\chatgpt_thumbs.py <name1> <name2> ...`. jobs.json = `{"name": ["frame.jpg", "scene + text prompt"]}`. Log goes to `<THUMB_OUT>\log.txt`.
 - Copy the picked thumbnails into the final folder as `thumb_*.jpg`.
