@@ -149,3 +149,4 @@ Updated 2026-11-22 (gta6-insane-npc-ai). Every agent adds new lessons here, newe
 
 ### 13.5 Final delivery
 - Final folder holds ONLY: <slug>.mp4 (1080p60), <slug>_metadata.txt, thumb_*.jpg. Move work/, src/, audio/, wav, timeline.mkv, scripts to D:\GTA6_Recap\_archive\<slug>\ before delivery.
+- PC has no ffprobe (only ffmpeg in Python312\Scripts). verify_video.py uses ffmpeg only. Static menu/map shots can show 35-39 unique fps in verify - that is UI, not lag; real judder shows as gaps or many seconds under 40 on gameplay shots.
