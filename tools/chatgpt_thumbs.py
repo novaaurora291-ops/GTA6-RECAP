@@ -26,7 +26,7 @@ JOBS = {
 if os.environ.get('THUMB_JOBS'):
     JOBS = {k: (v[0], BASE + v[1]) for k, v in json.load(open(os.environ['THUMB_JOBS'], encoding='utf-8')).items()}
 SEL = 'img[alt^="Generated image"]'
-# RULE: model must be "GPT 6 High" (owner's rule, 2026-11-22). Script tries to select it and STOPS if it cannot confirm.
+# RULE: model must be "GPT 6 High" (owner's rule, 2026-11-22). Script tries to select it; if it cannot confirm, it logs a warning and STILL makes the thumbnails.
 MODEL_WANT = ('6', 'high')
 def ensure_model(pg):
     btn = pg.locator('[data-testid="model-switcher-dropdown-button"], button[aria-label*="Model"], button[aria-haspopup="menu"]:has-text("GPT")').first
@@ -57,7 +57,7 @@ with sync_playwright() as p:
     if not pg.url.startswith(THREAD):
         pg.goto(THREAD, wait_until='domcontentloaded'); time.sleep(8)  # same thread, never a new chat
     if not ensure_model(pg):
-        log('STOP: select GPT 6 High manually in the thread, then re-run'); sys.exit(2)
+        log('WARNING: GPT 6 High not confirmed - continuing anyway (owner rule: never stop, still make thumbnails)')
     if args and args[0] == 'grab':
         save(pg, args[1], pg.locator(SEL).last.get_attribute('src')); args = args[2:]
     for name in args:
