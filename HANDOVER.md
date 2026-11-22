@@ -1,6 +1,6 @@
 ﻿# HANDOVER Ã¢â‚¬â€ GTA 6 Recap Production
 
-_Last updated: 2026-11-22 23:58 PKT (UTC+05:00)_
+_Last updated: 2026-11-23 02:10 PKT (UTC+05:00)_
 
 ## Ã¢Å¡Â Ã¯Â¸Â Multi-agent rules (read SKILL.md Ã¢â€ â€™ "Multi-agent rules")
 1. Pull this file fresh before starting. 2. Lock your topic below as `IN_PROGRESS [Agent]` with all 10 items and push **before** doing any work. 3. Final folder `D:\GTA6_Recap\<topic_slug>\` holds only the 1080p60 .mp4, the metadata .txt and thumbnail files; everything else Ã¢â€ â€™ `D:\GTA6_Recap\_archive\<topic_slug>\`.
@@ -13,7 +13,7 @@ _Last updated: 2026-11-22 23:58 PKT (UTC+05:00)_
 | DONE [Hark] | gta6-life-sim-details | Hark | 2026-11-22 01:46 -> done 2026-11-22 03:10 (5:17, 1080p60) | `D:\GTA6_Recap\gta6-life-sim-details\` | Dolores snake focus; workout windows; protein locks gains; house renovations (Lucia); hang punching bag; permanent Focus; smartphone apps; scheduled buses/trains; 2+2 loadout/open carry; busted = lose pocket cash |
 | DONE [Hark] 2026-11-22 09:10 PKT | gta6-insane-npc-ai | Hark | 2026-11-22 05:17 | `D:\GTA6_Recap\gta6-insane-npc-ai\` | shopkeeper asks to hold your gun / shotgun clerks; customer wrestles pistol mid-robbery; dog walker unleashes dog; road rage chase+ram; carjack victim powder brawl; witness description + trunk outfit swap; mobility-scooter granny robbery; Collateral hostage NPC; crash victim re-enters fire for Sahara lawsuit; activists free polar bear (owner OK 2026-11-22 05:28; #8/#3 may swap for verified backup if no clean footage). DONE: 5:46 1080p60 mp4 (verify_video: 0 gaps, 0 freezes), metadata, 3 ChatGPT thumbs; work in _archive\gta6-insane-npc-ai\ |
 | DONE 2026-11-23 00:20 PKT (5:12 1080p60, -14 LUFS, verify PASS, 3 thumbs) [Hark] | gta6-fast-money-methods | Hark | 2026-11-22 09:35 | `D:\GTA6_Recap\gta6-fast-money-methods\` | #10 rooftop lockboxes + washed-up smuggler boats; #9 hunting for Bret (boar $2,500); #8 races: Ambrosia demolition derby $3,800-6,300 + street races; #7 stolen cars to Moses / Pay 'n' Spray (~$1k-4k); #6 rob other criminals mid-crime ($1k-15k); #5 back-door store robberies with snap gun ($6k-15k); #4 fencing at Yasmani (Little Cuba, top jewelry/marked-bill rates); #3 jewelry smash 'n' grab ($10k-25k); #2 Randy's Wish List supercars ($30k+); #1 bank vault via armored security van (up to $205k, 4 stars). Backup: Pilot Pete drops ($10k-20k). Awaiting owner OK. |
-| IN_PROGRESS [Hark] | gta6-police-ai-mechanics (TARGET_LANGUAGE: Spanish/es) | Hark | 2026-11-22 23:58 | `D:\GTA6_Recap\gta6-police-ai-mechanics_es\` | #10 unfit cops who give up the chase; #9 no cops on the radar, Focus shows them through walls; #8 no report = no stars (witnesses visibly call 911, alarms, trackers); #7 police scanner reads out your APB description; #6 local CCTV you can destroy vs cloud CCTV you can't; #5 partner heat: Jason+Lucia seen together, split up to clear it; #4 coordinated tactics (one cop distracts, two breach a locked door; PIT, box-in, tyre shots); #3 escalation ladder: Tasers at 1 star, K9 dogs + helicopter refuel window at 3 stars; #2 every police car carries a tracker (a stolen cruiser can't be kept); #1 six stars: whole map is the search area, escape impossible; Psycho/Irredeemable profile = shoot on sight, no surrender. Avoids NPC-AI item 'witness description + trunk outfit swap' and money item Pay 'n' Spray as main items. Awaiting owner OK. |
+| COMPLETED [Hark] 2026-11-23 02:10 PKT (5:45, 1920x1080 60fps CFR H.264 High 18 Mbps + AAC 320k 48 kHz, -14.0 LUFS / TP -1.5, verify_video PASS: 0 gaps, 0 freezes, 0 low seconds; 3 ChatGPT thumbs) | gta6-police-ai-mechanics (TARGET_LANGUAGE: Spanish/es) | Hark | 2026-11-22 23:58 | `D:\GTA6_Recap\gta6-police-ai-mechanics_es\` | #10 unfit cops who give up the chase; #9 no cops on the radar, Focus shows them through walls; #8 no report = no stars (witnesses visibly call 911, alarms, trackers); #7 police scanner reads out your APB description; #6 local CCTV you can destroy vs cloud CCTV you can't; #5 partner heat: Jason+Lucia seen together, split up to clear it; #4 coordinated tactics (one cop distracts, two breach a locked door; PIT, box-in, tyre shots); #3 escalation ladder: Tasers at 1 star, K9 dogs + helicopter refuel window at 3 stars; #2 every police car carries a tracker; #1 six stars: whole map is the search area, escape impossible; Psycho/Irredeemable = shoot on sight, no surrender. Owner OK 2026-11-23 00:44 PKT. Voice: ai33 v3 `elevenlabs_1p905cdbJ1e1JQxhFTGJ` (Rodrigo Zabú, Latin American Spanish male), speed 1.05. Title: "La Policía de GTA 6 Es Demasiado Inteligente: 10 Mecánicas Locas". Work + sources.csv in `_archive\gta6-police-ai-mechanics_es\`. Caveats: no clean K9-dog footage found (dog lines use foot-chase/hiding shots); hook helicopter = police heli far shot, #3 refuel line uses a player-flown helicopter; witness-911 lines use a phone close-up + police arrival (no NPC-calling clip); some in-game tooltips/maps are English game UI (6-star / psycho-profile tooltips, search-area map); tiny GPS-arrow remnant bottom-left on a few cropped shots; profile names voiced as 'Psicópata'/'Irredimible' (Spanish UI labels unverified); GPT 6 High not verified (switcher locator timeout). |
 <!-- New agents: add your IN_PROGRESS row directly above this line. -->
 
 ## Thumbnail rules (all agents)
@@ -45,6 +45,18 @@ _Last updated: 2026-11-22 23:58 PKT (UTC+05:00)_
 8. #3 Haunted Marbelle Hotel (Silent Hill nod)
 9. #2 Demon ritual in Capri
 10. #1 Alien questline (UFO near Starlet Motel, Kelly County ~2 AM, "The Truth Is Out There", secret lab)
+
+### Topics USED in gta6-police-ai-mechanics_es (Spanish, 2026-11-23) — do not repeat as main items in any language
+1. #10 Unfit cops who give up the chase (low stars)
+2. #9 No cops on the radar; Focus shows officers through walls; red-blue edge glow
+3. #8 No report = no stars (officer sees it, witness calls 911, alarm, stolen-car tracker; cut the store alarm)
+4. #7 Police scanner phone upgrade reads your description + heading
+5. #6 Local CCTV (destroy on site) vs cloud CCTV (can't, triggers alarm)
+6. #5 Partner heat (Jason+Lucia together; split up to clear)
+7. #4 Coordinated tactics (distract + door breach; ramming, PIT, box-in, blocking, tyre shots)
+8. #3 Escalation ladder (Taser at 1 star; rifles/armor, roadblocks, K9, helicopter refuel at 3 stars)
+9. #2 Every police car has a tracker
+10. #1 Six stars (first since Chinatown Wars; whole map; escape impossible; Psycho/Irredeemable shoot on sight)
 
 ### Researched but NOT used (good for v2)
 - Los Santos map on the GPS of Jason's boat (Michael's boat theory)
