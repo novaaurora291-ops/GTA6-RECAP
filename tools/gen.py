@@ -99,8 +99,8 @@ for k in ORDER:
     add(2, a, b, "Shape", "{\\an5\\pos(960,690)\\fscx0\\t(80,380,\\fscx100)\\fad(0,250)\\p1}m 0 0 l 360 0 360 14 0 14{\\p0}")
     add(3, b - 0.15, endk, "Badge", "{\\fad(200,200)\\move(-200,50,60,50,0,250)\\pos(60,50)}#" + str(num))
     ta = b; tb = min(endk - 0.3, b + 4.6)
-    add(3, ta, tb, "Kicker", "{\\move(-700,0,0,0,0,300)\\fad(0,300)}SECRET #" + str(num))
-    add(3, ta + 0.08, tb, "Title", "{\\move(-900,0,0,0,0,320)\\fad(0,300)}" + sc['title'].upper())
+    add(3, ta, tb, "Kicker", "{\\move(-700,740,110,740,0,300)\\fad(0,300)}SECRET #" + str(num))
+    add(3, ta + 0.08, tb, "Title", "{\\move(-900,830,110,830,0,320)\\fad(0,300)}" + sc['title'].upper())
 # hook / outro big cards
 def word_time(k, word, occ=1):
     c = 0
