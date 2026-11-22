@@ -29,9 +29,20 @@ Standard Operating Procedure for producing a 5–8 minute "GTA 6 latest secrets 
 ---
 
 ## 0. Inputs and outputs
-- **Input:** a topic (e.g. "10 craziest GTA 6 secrets"), a style reference video URL, a target length (default 6:00 ± 1:00).
+- **Input:** `TARGET_LANGUAGE` (default English, see 0.1), a topic (e.g. "10 craziest GTA 6 secrets"), a style reference video URL, a target length (default 6:00 ± 1:00).
 - **Output folder (PC):** `D:\GTA6_Recap\<topic_slug>\` — final contents per R2 (mp4 + metadata .txt + thumbnails). Work files → `D:\GTA6_Recap\_archive\<topic_slug>\`.
 - **Never touch** other folders on the PC (`D:\clipro_v1.3_final`, `D:\ad`).
+
+## 0.1 TARGET_LANGUAGE (permanent parameter, default: English)
+- Every job has a `TARGET_LANGUAGE` parameter. Default `English`. The owner sets it in the prompt (e.g. Spanish, Portuguese, Hindi, French).
+- The whole video is produced natively in TARGET_LANGUAGE (written in it, not word-for-word machine translation): hook + script (`script.json` text), ai33.pro voiceover, on-screen captions / item number cards / location stamps (`overlay.ass`), ChatGPT thumbnail text (the prompt gives the exact words in TARGET_LANGUAGE and asks ChatGPT to spell them exactly, with accents), and the metadata .txt (titles, description, timestamp labels, tags, hashtags).
+- Topic proposal message to the owner: topic, title and the 10 items in TARGET_LANGUAGE, each with a short Roman Urdu summary.
+- Voice: English keeps Liam (`elevenlabs_TX3LPaxmHKxFdv7VOQHJ`, speed 1.05). Other languages: pick a natural native male voice for that language from the ai33 v3 voice library (prefer an ElevenLabs voice with that accent, multilingual model), test one short section first, then log the chosen voice_id + speed in HANDOVER.md.
+- Pace: keep the reference rhythm. Spanish/Portuguese/French run longer than English, so trim words to keep each item 25-40 s; never push speed above 1.10.
+- Proper names stay as in the game (Leonida, Vice City, Jason, Lucia, Pay 'n' Spray); everything else is localized. Caption fonts must support the language's characters and accents (Hindi: Nirmala UI / Noto Sans Devanagari).
+- Whisper QA uses `--language <iso code>`; captions are timed from the VO word timings in that language.
+- Folders/files for non-English jobs: `D:\GTA6_Recap\<topic_slug>_<iso>\` (es, pt, hi, fr...) with `<topic_slug>_<iso>_1080p60.mp4`, `<topic_slug>_<iso>_metadata.txt`, `thumb_*.jpg`; work files to `D:\GTA6_Recap\_archive\<topic_slug>_<iso>\`. The Topic Locks row names the language.
+- Topic dedupe applies across all languages: a topic DONE in one language is only redone in another language when the owner asks for a translated version.
 
 ## 1. Reference video analysis (15 min)
 1. Pull the transcript of the reference (YouTube captions / analyze tool). Save to `reference/<id>.srt`.
