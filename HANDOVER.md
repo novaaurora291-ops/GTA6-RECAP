@@ -1,9 +1,9 @@
-# HANDOVER â€” GTA 6 Recap Production
+﻿# HANDOVER Ã¢â‚¬â€ GTA 6 Recap Production
 
 _Last updated: 2026-11-22 23:58 PKT (UTC+05:00)_
 
-## âš ï¸ Multi-agent rules (read SKILL.md â†’ "Multi-agent rules")
-1. Pull this file fresh before starting. 2. Lock your topic below as `IN_PROGRESS [Agent]` with all 10 items and push **before** doing any work. 3. Final folder `D:\GTA6_Recap\<topic_slug>\` holds only the 1080p60 .mp4, the metadata .txt and thumbnail files; everything else â†’ `D:\GTA6_Recap\_archive\<topic_slug>\`.
+## Ã¢Å¡Â Ã¯Â¸Â Multi-agent rules (read SKILL.md Ã¢â€ â€™ "Multi-agent rules")
+1. Pull this file fresh before starting. 2. Lock your topic below as `IN_PROGRESS [Agent]` with all 10 items and push **before** doing any work. 3. Final folder `D:\GTA6_Recap\<topic_slug>\` holds only the 1080p60 .mp4, the metadata .txt and thumbnail files; everything else Ã¢â€ â€™ `D:\GTA6_Recap\_archive\<topic_slug>\`.
 
 ## Topic Locks
 | Status | Topic slug | Agent | Started (PKT) | Final folder | 10 items |
@@ -12,30 +12,30 @@ _Last updated: 2026-11-22 23:58 PKT (UTC+05:00)_
 
 | DONE [Hark] | gta6-life-sim-details | Hark | 2026-11-22 01:46 -> done 2026-11-22 03:10 (5:17, 1080p60) | `D:\GTA6_Recap\gta6-life-sim-details\` | Dolores snake focus; workout windows; protein locks gains; house renovations (Lucia); hang punching bag; permanent Focus; smartphone apps; scheduled buses/trains; 2+2 loadout/open carry; busted = lose pocket cash |
 | DONE [Hark] 2026-11-22 09:10 PKT | gta6-insane-npc-ai | Hark | 2026-11-22 05:17 | `D:\GTA6_Recap\gta6-insane-npc-ai\` | shopkeeper asks to hold your gun / shotgun clerks; customer wrestles pistol mid-robbery; dog walker unleashes dog; road rage chase+ram; carjack victim powder brawl; witness description + trunk outfit swap; mobility-scooter granny robbery; Collateral hostage NPC; crash victim re-enters fire for Sahara lawsuit; activists free polar bear (owner OK 2026-11-22 05:28; #8/#3 may swap for verified backup if no clean footage). DONE: 5:46 1080p60 mp4 (verify_video: 0 gaps, 0 freezes), metadata, 3 ChatGPT thumbs; work in _archive\gta6-insane-npc-ai\ |
-| IN_PROGRESS [Hark] | gta6-fast-money-methods | Hark | 2026-11-22 09:35 | `D:\GTA6_Recap\gta6-fast-money-methods\` | #10 rooftop lockboxes + washed-up smuggler boats; #9 hunting for Bret (boar $2,500); #8 races: Ambrosia demolition derby $3,800-6,300 + street races; #7 stolen cars to Moses / Pay 'n' Spray (~$1k-4k); #6 rob other criminals mid-crime ($1k-15k); #5 back-door store robberies with snap gun ($6k-15k); #4 fencing at Yasmani (Little Cuba, top jewelry/marked-bill rates); #3 jewelry smash 'n' grab ($10k-25k); #2 Randy's Wish List supercars ($30k+); #1 bank vault via armored security van (up to $205k, 4 stars). Backup: Pilot Pete drops ($10k-20k). Awaiting owner OK. |
+| DONE 2026-11-23 00:20 PKT (5:12 1080p60, -14 LUFS, verify PASS, 3 thumbs) [Hark] | gta6-fast-money-methods | Hark | 2026-11-22 09:35 | `D:\GTA6_Recap\gta6-fast-money-methods\` | #10 rooftop lockboxes + washed-up smuggler boats; #9 hunting for Bret (boar $2,500); #8 races: Ambrosia demolition derby $3,800-6,300 + street races; #7 stolen cars to Moses / Pay 'n' Spray (~$1k-4k); #6 rob other criminals mid-crime ($1k-15k); #5 back-door store robberies with snap gun ($6k-15k); #4 fencing at Yasmani (Little Cuba, top jewelry/marked-bill rates); #3 jewelry smash 'n' grab ($10k-25k); #2 Randy's Wish List supercars ($30k+); #1 bank vault via armored security van (up to $205k, 4 stars). Backup: Pilot Pete drops ($10k-20k). Awaiting owner OK. |
 | IN_PROGRESS [Hark] | gta6-police-ai-mechanics (TARGET_LANGUAGE: Spanish/es) | Hark | 2026-11-22 23:58 | `D:\GTA6_Recap\gta6-police-ai-mechanics_es\` | #10 unfit cops who give up the chase; #9 no cops on the radar, Focus shows them through walls; #8 no report = no stars (witnesses visibly call 911, alarms, trackers); #7 police scanner reads out your APB description; #6 local CCTV you can destroy vs cloud CCTV you can't; #5 partner heat: Jason+Lucia seen together, split up to clear it; #4 coordinated tactics (one cop distracts, two breach a locked door; PIT, box-in, tyre shots); #3 escalation ladder: Tasers at 1 star, K9 dogs + helicopter refuel window at 3 stars; #2 every police car carries a tracker (a stolen cruiser can't be kept); #1 six stars: whole map is the search area, escape impossible; Psycho/Irredeemable profile = shoot on sight, no surrender. Avoids NPC-AI item 'witness description + trunk outfit swap' and money item Pay 'n' Spray as main items. Awaiting owner OK. |
 <!-- New agents: add your IN_PROGRESS row directly above this line. -->
 
 ## Thumbnail rules (all agents)
 - ChatGPT only, PC Chrome profile `D:\GTA6_Recap\chatgpt_browser` (CDP `127.0.0.1:9447`), model **GPT 6 High**.
-- ONE chat for all thumbnails: https://chatgpt.com/c/6b01df10-0660-83ec-9328-7a830e48f9f2 . Never open a new chat. Details: SKILL.md §11, script `tools/chatgpt_thumbs.py`.
+- ONE chat for all thumbnails: https://chatgpt.com/c/6b01df10-0660-83ec-9328-7a830e48f9f2 . Never open a new chat. Details: SKILL.md Â§11, script `tools/chatgpt_thumbs.py`.
 
 ## Status at a glance
 | Video | Topic | Status | Final file |
 |---|---|---|---|
-| v1 | 10 craziest GTA 6 secrets found so far | âœ… Delivered 2026-11-21 | `D:\GTA6_Recap\GTA6_Latest_Secrets_Recap.mp4` |
-| next | _lock a topic in Topic Locks first_ | â³ | `D:\GTA6_Recap\<topic_slug>\` |
+| v1 | 10 craziest GTA 6 secrets found so far | Ã¢Å“â€¦ Delivered 2026-11-21 | `D:\GTA6_Recap\GTA6_Latest_Secrets_Recap.mp4` |
+| next | _lock a topic in Topic Locks first_ | Ã¢ÂÂ³ | `D:\GTA6_Recap\<topic_slug>\` |
 
 ## v1 details
-- Spec: 6:13 (373.44 s), 1920Ã—1080, 60 fps, H.264 High ~18 Mbps, AAC 320k 48 kHz, 854 MB, âˆ’14.4 LUFS / TP âˆ’1.5.
+- Spec: 6:13 (373.44 s), 1920Ãƒâ€”1080, 60 fps, H.264 High ~18 Mbps, AAC 320k 48 kHz, 854 MB, Ã¢Ë†â€™14.4 LUFS / TP Ã¢Ë†â€™1.5.
 - Style reference: https://www.youtube.com/watch?v=r3oAEokOT5w (Vexies, "15 Early Game Mistakes NOBODY Warned Me About (GTA 6)").
 - VO: ai33.pro, voice Liam (`elevenlabs_TX3LPaxmHKxFdv7VOQHJ`), speed 1.05, one file per section.
 - Audio: demucs no_vocals SFX bed (Whisper check: 0 speech segments) + original Python-generated music.
-- Title: "GTA 6's 10 Craziest Secrets Found So Far (#1 Starts With a UFO)" â€” full description in `project_v1/title_description.md`.
-- Thumbnails: v0 hand-made (`D:\GTA6_Recap\GTA6_Recap_Thumbnail.jpg`) + 8 ChatGPT variations in `D:\GTA6_Recap\thumbnails_chatgpt\` (v1_dog â€¦ v4_ufo plain; v5_dog_vc â€¦ v8_keyart Vice City style). Recommended: `v5_dog_vc`.
+- Title: "GTA 6's 10 Craziest Secrets Found So Far (#1 Starts With a UFO)" Ã¢â‚¬â€ full description in `project_v1/title_description.md`.
+- Thumbnails: v0 hand-made (`D:\GTA6_Recap\GTA6_Recap_Thumbnail.jpg`) + 8 ChatGPT variations in `D:\GTA6_Recap\thumbnails_chatgpt\` (v1_dog Ã¢â‚¬Â¦ v4_ufo plain; v5_dog_vc Ã¢â‚¬Â¦ v8_keyart Vice City style). Recommended: `v5_dog_vc`.
 
 ### Topics already USED in v1 (do not repeat as main items)
-1. #10 Cool Dog on a Jet Ski (rescue â†’ Dog Island)
+1. #10 Cool Dog on a Jet Ski (rescue Ã¢â€ â€™ Dog Island)
 2. #9 Talking Parrot Stash (Three Sheets Liquor, Key Lento)
 3. #8 Paul Walker's Eclipse (Vespucci Island garage)
 4. #7 Dexter's Apartment (Trinity Apartments, Washington Island)
@@ -61,22 +61,22 @@ _Last updated: 2026-11-22 23:58 PKT (UTC+05:00)_
 
 ## Folder map
 ### PC (`D:\GTA6_Recap\`)
-- `src\` raw source clips Â· `audio\` demucs stems Â· `shots\` per-shot 1080p60 intermediates Â· `vo\` voiceover
+- `src\` raw source clips Ã‚Â· `audio\` demucs stems Ã‚Â· `shots\` per-shot 1080p60 intermediates Ã‚Â· `vo\` voiceover
 - `timeline.mkv`, `final_audio.wav`, `draft1.mp4`, `GTA6_Latest_Secrets_Recap.mp4`
 - `check.py` (probe + frame grid; PC has no ffprobe)
 - `thumb\` source frames (f4, f8, f62, f100, f175, f300, f315, f330, f345, f358)
-- `chatgpt_browser\` fresh Chrome profile (ChatGPT logged in), CDP port **9447** (port 9333 is another app â€” don't touch), launcher `open_browser.py`
+- `chatgpt_browser\` fresh Chrome profile (ChatGPT logged in), CDP port **9447** (port 9333 is another app Ã¢â‚¬â€ don't touch), launcher `open_browser.py`
 - `cg_thumbs.py` / `cg_run.py` ChatGPT thumbnail automation, output `thumbnails_chatgpt\`
 - **Do not touch:** `D:\clipro_v1.3_final`, `D:\ad`
 
 ### This repo
-- `SKILL.md` â€” the SOP
-- `NEXT_AGENT_PROMPT.md` â€” paste-ready prompt for the next agent
-- `project_v1/` â€” script.json, edl.json, overlay.ass, sources.csv, title_description.md
-- `tools/` â€” gen.py, spec.py, sents.py (edit/VO helpers from v1), thumb_make.py, chatgpt_thumbs.py
+- `SKILL.md` Ã¢â‚¬â€ the SOP
+- `NEXT_AGENT_PROMPT.md` Ã¢â‚¬â€ paste-ready prompt for the next agent
+- `project_v1/` Ã¢â‚¬â€ script.json, edl.json, overlay.ass, sources.csv, title_description.md
+- `tools/` Ã¢â‚¬â€ gen.py, spec.py, sents.py (edit/VO helpers from v1), thumb_make.py, chatgpt_thumbs.py
 
 ## Environment notes
-- PC: Windows, AMD RX 580 (no NVENC â†’ libx264, demucs on CPU), Python + Playwright + PIL installed.
+- PC: Windows, AMD RX 580 (no NVENC Ã¢â€ â€™ libx264, demucs on CPU), Python + Playwright + PIL installed.
 - Secrets (ai33 key, GitHub token) live only in the agent's vault. Never commit keys.
 
 ## Open issues / next steps

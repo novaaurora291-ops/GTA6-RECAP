@@ -161,3 +161,5 @@ Updated 2026-11-22 (gta6-insane-npc-ai). Every agent adds new lessons here, newe
 ### 13.5 Final delivery
 - Final folder holds ONLY: <slug>.mp4 (1080p60), <slug>_metadata.txt, thumb_*.jpg. Move work/, src/, audio/, wav, timeline.mkv, scripts to D:\GTA6_Recap\_archive\<slug>\ before delivery.
 - PC has no ffprobe (only ffmpeg in Python312\Scripts). verify_video.py uses ffmpeg only. Static menu/map shots can show 35-39 unique fps in verify - that is UI, not lag; real judder shows as gaps or many seconds under 40 on gameplay shots.
+
+- 2026-11-23 (gta6-fast-money-methods): contact-sheet page 0 can mislead; a source flagged clean (BK1) had facecam throughout - check a full-size frame grid of every chosen source before render. ChatGPT model switcher locator timed out (GPT 6 High NOT VERIFIED, thumbs still made); chatgpt_thumbs logged 'no image' for 2 of 3, grab_thumbs.py recovered all.
