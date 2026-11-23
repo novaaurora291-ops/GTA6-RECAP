@@ -17,7 +17,7 @@ Standard Operating Procedure for producing a 5–8 minute "GTA 6 latest secrets 
 6. A lock older than 48 h with no update may be treated as stale — note it in HANDOVER.md before taking it over.
 
 ### R2. Clean final folder structure
-- Each agent works only in its own folder: `D:\GTA6_Recap\<topic_slug>\` (lowercase, hyphens, e.g. `gta6-hidden-missions`). Never write into another agent's folder.
+- Each agent works only in its own folder: `D:\GTA6_Recap\<Language>\<topic_slug>\` (see R2a) (lowercase, hyphens, e.g. `gta6-hidden-missions`). Never write into another agent's folder.
 - Working files go in subfolders during production (`src\`, `audio\`, `shots\`, `vo\`, `work\`).
 - When the video is complete, the final folder must contain **only**:
   - `<topic_slug>_1080p60.mp4` — the final video (1080p, 60 fps)
@@ -26,11 +26,27 @@ Standard Operating Procedure for producing a 5–8 minute "GTA 6 latest secrets 
 - Everything else (sources, stems, shots, VO, scripts, EDL, `sources.csv`) is moved to `D:\GTA6_Recap\_archive\<topic_slug>\` or deleted. Keep `sources.csv` in the archive so clip credits are never lost.
 - Verify with a directory listing before marking the lock `DONE`.
 
+### R2a. Language-wise folders (PERMANENT, owner rule 2026-11-23)
+- Every video is saved inside the main folder of its TARGET_LANGUAGE: `D:\GTA6_Recap\<Language>\<topic_slug>\`
+  - `D:\GTA6_Recap\English\<topic_slug>\`
+  - `D:\GTA6_Recap\Spanish\<topic_slug>\`
+  - `D:\GTA6_Recap\Portuguese\<topic_slug>\`
+  - Any new language gets its own main folder named in English with a capital first letter (`Hindi`, `French`, `German`, `Arabic`...). Create it if it does not exist.
+- The topic folder inside it holds only the final 1080p60 `.mp4`, the metadata `.txt` and the 3 thumbnails (`thumb_*.jpg`), per R2.
+- Non-English slugs may keep the iso suffix (e.g. `gta6-crazy-physics-pt`) so file names stay unique across languages.
+- Work files still go to `D:\GTA6_Recap\_archive\<topic_slug>\` (archive is not split by language).
+- In HANDOVER.md always write the full path including the language folder.
+
+### R3. Auto-pilot / zero-confirmation (PERMANENT, owner rule 2026-11-23)
+- Do not stop mid-job to ask the owner about small decisions or confirmations (shot swaps, source choice, voice pick, timings, file names, retries, tool errors, which thumbnail to recommend, cleanup). Make the smart decision yourself, log it with the reason in HANDOVER.md caveats, and carry the job through to the end (final folder + HANDOVER DONE + push).
+- On a failure, fix or work around it and continue; only report it in the final message.
+- The only stop points: the topic + 10-item OK in NEXT_AGENT_PROMPT step A, and anything that would break a hard rule (copyright/watermark rules, secrets, touching `D:\clipro_v1.3_final` / `D:\ad`, force-push, spending money).
+
 ---
 
 ## 0. Inputs and outputs
 - **Input:** `TARGET_LANGUAGE` (default English, see 0.1), a topic (e.g. "10 craziest GTA 6 secrets"), a style reference video URL, a target length (default 6:00 ± 1:00).
-- **Output folder (PC):** `D:\GTA6_Recap\<topic_slug>\` — final contents per R2 (mp4 + metadata .txt + thumbnails). Work files → `D:\GTA6_Recap\_archive\<topic_slug>\`.
+- **Output folder (PC):** `D:\GTA6_Recap\<Language>\<topic_slug>\` (R2a, e.g. `D:\GTA6_Recap\English\gta6-hidden-missions\`) — final contents per R2 (mp4 + metadata .txt + thumbnails). Work files → `D:\GTA6_Recap\_archive\<topic_slug>\`.
 - **Never touch** other folders on the PC (`D:\clipro_v1.3_final`, `D:\ad`).
 
 ## 0.1 TARGET_LANGUAGE (permanent parameter, default: English)
@@ -41,7 +57,7 @@ Standard Operating Procedure for producing a 5–8 minute "GTA 6 latest secrets 
 - Pace: keep the reference rhythm. Spanish/Portuguese/French run longer than English, so trim words to keep each item 25-40 s; never push speed above 1.10.
 - Proper names stay as in the game (Leonida, Vice City, Jason, Lucia, Pay 'n' Spray); everything else is localized. Caption fonts must support the language's characters and accents (Hindi: Nirmala UI / Noto Sans Devanagari).
 - Whisper QA uses `--language <iso code>`; captions are timed from the VO word timings in that language.
-- Folders/files for non-English jobs: `D:\GTA6_Recap\<topic_slug>_<iso>\` (es, pt, hi, fr...) with `<topic_slug>_<iso>_1080p60.mp4`, `<topic_slug>_<iso>_metadata.txt`, `thumb_*.jpg`; work files to `D:\GTA6_Recap\_archive\<topic_slug>_<iso>\`. The Topic Locks row names the language.
+- Folders/files for non-English jobs: `D:\GTA6_Recap\<Language>\<topic_slug>_<iso>\` (R2a; e.g. `Spanish\..._es`, `Portuguese\..._pt`) with `<topic_slug>_<iso>_1080p60.mp4`, `<topic_slug>_<iso>_metadata.txt`, `thumb_*.jpg`; work files to `D:\GTA6_Recap\_archive\<topic_slug>_<iso>\`. The Topic Locks row names the language.
 - Topic dedupe applies across all languages: a topic DONE in one language is only redone in another language when the owner asks for a translated version.
 
 ## 1. Reference video analysis (15 min)
@@ -159,7 +175,7 @@ Updated 2026-11-22 (gta6-insane-npc-ai). Every agent adds new lessons here, newe
 - Push files to the PC as one tar.gz via a short-lived download URL + `curl.exe` + `tar -xzf`.
 
 ### 13.5 Final delivery
-- Final folder holds ONLY: <slug>.mp4 (1080p60), <slug>_metadata.txt, thumb_*.jpg. Move work/, src/, audio/, wav, timeline.mkv, scripts to D:\GTA6_Recap\_archive\<slug>\ before delivery.
+- Final folder is D:\GTA6_Recap\<Language>\<slug>\ (R2a) and holds ONLY: <slug>.mp4 (1080p60), <slug>_metadata.txt, thumb_*.jpg. Move work/, src/, audio/, wav, timeline.mkv, scripts to D:\GTA6_Recap\_archive\<slug>\ before delivery.
 - PC has no ffprobe (only ffmpeg in Python312\Scripts). verify_video.py uses ffmpeg only. Static menu/map shots can show 35-39 unique fps in verify - that is UI, not lag; real judder shows as gaps or many seconds under 40 on gameplay shots.
 
 - 2026-11-23 (gta6-fast-money-methods): contact-sheet page 0 can mislead; a source flagged clean (BK1) had facecam throughout - check a full-size frame grid of every chosen source before render. ChatGPT model switcher locator timed out (GPT 6 High NOT VERIFIED, thumbs still made); chatgpt_thumbs logged 'no image' for 2 of 3, grab_thumbs.py recovered all.
